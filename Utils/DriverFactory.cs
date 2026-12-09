@@ -9,8 +9,12 @@ public static class DriverFactory
     {
         var options = new ChromeOptions();
         if (Environment.GetEnvironmentVariable("CI") == "true")
+        {
             options.AddArgument("--headless=new");
-        options.AddArgument("--start-maximized");
+            options.AddArgument("--no-sandbox");
+            options.AddArgument("--disable-dev-shm-usage");
+        }
+        options.AddArgument("--window-size=1920,1080");
 
         var driver = new ChromeDriver(options);
         return driver;
